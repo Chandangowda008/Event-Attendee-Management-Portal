@@ -1,0 +1,32 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// Event model - represents an event with capacity limits
+model Event {
+  id          String     @id @default(cuid())
+  title       String
+  description String
+  date        DateTime
+  capacity    Int
+  attendees   Attendee[]
+  createdAt   DateTime   @default(now())
+}
+
+// Attendee model - represents a person registered for an event
+model Attendee {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  eventId   String
+  event     Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+}
